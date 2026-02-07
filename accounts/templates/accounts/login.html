@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="card-title text-center mb-4">Sign Up / Login with OTP</h2>
+        <p class="text-center text-muted">Enter your phone number to receive a one-time password.</p>
+        
+        <form method="post" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.phone_number.label_tag }}
+                {{ form.phone_number }}
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Send OTP</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- OTP Verification Modal (Pop-up) -->
+<div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="otpModalLabel">Verify OTP</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>An OTP has been sent to <strong>{{ phone_number }}</strong>. Please enter it below.</p>
+                <form method="post" action="{% url 'verify_otp' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ otp_form.otp.label_tag }}
+                        {{ otp_form.otp }}
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Verify and Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    {% if show_otp_modal %}
+    <script>
+        // This script will run only when the OTP has been sent
+        document.addEventListener('DOMContentLoaded', function() {
+            var otpModal = new bootstrap.Modal(document.getElementById('otpModal'));
+            otpModal.show();
+        });
+    </script>
+    {% endif %}
+{% endblock %}

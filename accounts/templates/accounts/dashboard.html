@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card text-center shadow-sm">
+    <div class="card-body">
+        <h2 class="card-title">Login Done!</h2>
+        <p class="lead">Welcome, <strong>{{ user.phone_number }}</strong>!</p>
+        <p>You have successfully logged into your account.</p>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}
